@@ -1,0 +1,37 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../base.css">
+<style>
+body{width:1080px;height:1080px;padding:72px;overflow:hidden}
+h1{font-size:84px;margin-top:46px}
+.sub{font-size:31px;color:var(--mute);margin-top:20px;line-height:1.35}
+.flow{position:relative;margin-top:40px;height:520px}
+.box{position:absolute;border-radius:22px;padding:18px 24px;font-size:29px;font-weight:700;display:flex;align-items:center;gap:16px;line-height:1.2}
+.box small{display:block;font-size:22px;font-weight:500;color:var(--mute);margin-top:4px}
+.n{flex:none;width:46px;height:46px;border-radius:50%;background:var(--navy);color:#fff;font-size:24px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.g{background:var(--grey)}.ok{background:var(--tealbg)}.ok .n{background:var(--teal)}
+.bad{background:var(--redbg);box-shadow:0 0 0 4px var(--red) inset}.bad .n{background:var(--red)}
+svg.ar{position:absolute;left:0;top:0;width:936px;height:520px;overflow:visible}
+</style></head><body>
+<div class="top"><div class="logo">MAX<span>web</span></div><div class="pill">MAX WFR</div></div>
+<h1 data-t="h1"></h1>
+<div class="sub" data-t="sub"></div>
+<div class="flow" id="f"></div>
+<script>
+const T={he:{h1:'צרכן חרג בדיגום.<br><em>מה עכשיו?</em>',sub:'כל חריגה נכנסת להליך טיפול ומעקב,<br>והחיוב נגזר ישירות מתוצאות הדיגום.',
+ a:'תוצאה מהמעבדה',as:'נקלטת בתיק הצרכן',b:'בתחום',bs:'גבייה בשגרה',c:'חריגה',cs:'נפתח הליך טיפול',d:'מעקב עד סגירה',ds:'שום מקרה לא נשאר פתוח',e:'גבייה בחריג',es:'לפי תוצאות הדיגום'},
+en:{h1:'A consumer exceeded.<br><em>Now what?</em>',sub:'Every exceedance goes into a tracked handling<br>procedure, and billing comes straight from the results.',
+ a:'Lab result',as:'Logged in the consumer file',b:'Within limits',bs:'Routine billing',c:'Exceedance',cs:'Handling procedure opens',d:'Tracked until closed',ds:'No case left open',e:'Exceedance billing',es:'Based on the sampling results'}};
+const L=new URLSearchParams(location.search).get('lang')||'en';const rtl=L=='he';document.documentElement.lang=L;document.documentElement.dir=rtl?'rtl':'ltr';
+document.querySelectorAll('[data-t]').forEach(e=>e.innerHTML=T[L][e.dataset.t]);
+const t=T[L];const W=936;
+// positions in LTR coords [x,y,w,h]; mirrored for RTL
+const B={a:[0,0,520,104],b:[0,180,400,104],c:[476,180,460,104],d:[476,300,460,104],e:[476,420,460,100]};
+const cls={a:'g',b:'ok',c:'bad',d:'g',e:'g'};const num={a:1,b:'✓',c:'!',d:2,e:3};
+let h='';for(const k in B){const [x,y,w,hh]=B[k];const X=rtl?W-x-w:x;
+h+=`<div class="box ${cls[k]}" style="left:${X}px;top:${y}px;width:${w}px;height:${hh}px"><div class="n">${num[k]}</div><div>${t[k]}<small>${t[k+'s']}</small></div></div>`}
+const mx=x=>rtl?W-x:x;
+const P=(x1,y1,x2,y2,c)=>`<path d="M${mx(x1)} ${y1} V${(y1+y2)/2} H${mx(x2)} V${y2}" stroke="${c}" stroke-width="5" fill="none" stroke-linejoin="round" marker-end="url(#m${c=='#18A086'?'t':'r'})"/>`;
+h+=`<svg class="ar"><defs><marker id="mt" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#18A086"/></marker><marker id="mr" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#C2410C"/></marker><marker id="mn" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1E2B38"/></marker></defs>
+${P(150,104,200,172,'#18A086')}${P(400,104,706,172,'#C2410C')}
+<path d="M${mx(706)} 284 V292" stroke="#1E2B38" stroke-width="5" marker-end="url(#mn)"/><path d="M${mx(706)} 404 V412" stroke="#1E2B38" stroke-width="5" marker-end="url(#mn)"/></svg>`;
+f.innerHTML=h;
+</script></body></html>

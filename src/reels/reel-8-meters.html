@@ -1,0 +1,65 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../base.css">
+<style>
+body{width:1080px;height:1920px;overflow:hidden;padding:90px 80px;position:relative;background:#fff}
+@keyframes up{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes out{from{opacity:1}to{opacity:0}}
+@keyframes fill{from{width:0}to{width:var(--w)}}
+@keyframes draw{from{stroke-dashoffset:300}to{stroke-dashoffset:0}}
+@keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+@keyframes warn{from{background:var(--teal)}to{background:var(--red)}}
+.A{animation-fill-mode:both;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+h1{font-size:94px;margin-top:90px}
+.main{animation:out .5s 9.4s both;height:100%;display:flex;flex-direction:column}
+.step{font-size:36px;font-weight:800;color:var(--teal);letter-spacing:.5px;margin:64px 0 22px}
+.card{background:var(--grey);border-radius:36px;padding:46px 46px;display:flex;align-items:center;gap:32px}
+.ic{flex:none;width:150px;height:150px;border-radius:28px;background:#fff;display:flex;align-items:center;justify-content:center}
+.ic svg{width:96px;height:96px}
+.ct{font-size:54px;font-weight:800;line-height:1.15}.ct small{display:block;font-size:35px;font-weight:500;color:var(--mute);margin-top:6px}
+.gauge{margin-top:34px;position:relative;height:52px;border-radius:26px;background:#DCE3E6}
+.gauge .bar{position:absolute;inset-block:0;inset-inline-start:0;border-radius:22px;--w:84%;animation:fill 3.2s 1.4s both cubic-bezier(.4,0,.6,1),warn .4s 4.3s both}
+.gauge .mark{position:absolute;inset-inline-start:80%;top:-14px;bottom:-14px;width:6px;border-radius:3px;background:var(--navy)}
+.gl{display:flex;justify-content:space-between;font-size:32px;font-weight:600;color:var(--mute);margin-top:14px}
+.gl b{color:var(--red);animation:fade .3s 4.3s both}
+.arrow{display:flex;justify-content:center;height:120px;align-items:center}
+.arrow svg{width:48px;height:116px}
+.arrow path{stroke:var(--navy);stroke-width:6;fill:none;stroke-dasharray:300;stroke-linecap:round;stroke-linejoin:round}
+.ok{background:var(--tealbg)}
+.chk{width:150px;height:150px;border-radius:50%;background:var(--teal);display:flex;align-items:center;justify-content:center;flex:none}
+.chk svg{width:88px;height:88px}
+.end{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:34px;animation:fade .6s 9.8s both}
+.end .logo{font-size:160px}
+.end .pill{font-size:46px;padding:18px 46px}
+.end .cta{font-size:76px;font-weight:800;line-height:1.2;margin-top:40px}
+.end .cta em{font-style:normal;color:var(--teal)}
+.end .fol{font-size:44px;color:var(--mute);font-weight:500}
+</style></head><body>
+<div class="main">
+<div class="top"><div class="logo">MAX<span>web</span></div><div class="pill">MAX CMMS</div></div>
+<h1 data-t="h1"></h1>
+<div class="A" style="animation:up .6s .6s both"><div class="step" data-t="s1"></div>
+<div class="card"><div class="ic"><svg viewBox="0 0 76 76" fill="none" stroke="#1E2B38" stroke-width="5" stroke-linejoin="round"><rect x="8" y="22" width="60" height="40" rx="6"/><path d="M20 22v-8h14v8M18 62v6M58 62v6"/><circle cx="38" cy="42" r="10"/><path d="M38 42l6-5" stroke-linecap="round"/></svg></div>
+<div style="flex:1"><div class="ct"><span data-t="c1"></span><small data-t="c1s"></small></div>
+<div class="gauge"><div class="bar"></div><div class="mark"></div></div>
+<div class="gl"><span data-t="g0"></span><b data-t="g1"></b></div></div></div></div>
+<div class="arrow"><svg viewBox="0 0 40 96"><path d="M20 4V86M6 72l14 14 14-14" style="animation:draw .6s 4.9s both"/></svg></div>
+<div style="animation:up .6s 5.4s both"><div class="step" style="margin-top:0" data-t="s2"></div>
+<div class="card"><div class="ic"><svg viewBox="0 0 76 76" fill="none" stroke="#1E2B38" stroke-width="5" stroke-linejoin="round"><rect x="20" y="6" width="36" height="64" rx="7"/><path d="M33 58h10" stroke-linecap="round"/><path d="M28 24h20M28 34h20M28 44h12" stroke="#18A086" stroke-linecap="round"/></svg></div>
+<div class="ct"><span data-t="c2"></span><small data-t="c2s"></small></div></div></div>
+<div class="arrow"><svg viewBox="0 0 40 96"><path d="M20 4V86M6 72l14 14 14-14" style="animation:draw .6s 7s both"/></svg></div>
+<div style="animation:up .6s 7.5s both"><div class="step" style="margin-top:0" data-t="s3"></div>
+<div class="card ok"><div class="chk" style="animation:pop .5s 7.9s both"><svg viewBox="0 0 70 70" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 36l12 12 26-26" style="stroke-dasharray:300;animation:draw .5s 8.2s both"/></svg></div>
+<div class="ct"><span data-t="c3"></span><small data-t="c3s"></small></div></div></div>
+</div>
+<div class="end"><div class="logo">MAX<span>web</span></div><div class="pill">MAX CMMS</div>
+<div class="cta" data-t="cta"></div><div class="fol" data-t="fol"></div></div>
+<script>
+const T={en:{h1:'Service by the meter.<br><em>Not just the calendar.</em>',s1:'1 · METER READING',c1:'Pump / generator',c1s:'Run hours logged in the system',g0:'Run hours',g1:'Service due',
+s2:'2 · SERVICE CALL',c2:'Service call by meter',c2s:'Straight to the technician’s phone',s3:'3 · DONE',c3:'Treated and logged',c3s:'Saved in the equipment history',
+cta:'Leave your details<br><em>link in the post</em>',fol:'Follow for more tips for engineers'},
+he:{h1:'טיפול לפי מונה.<br><em>לא רק לפי לוח שנה.</em>',s1:'1 · קריאת מונה',c1:'משאבה / גנרטור',c1s:'שעות העבודה נרשמות במערכת',g0:'שעות עבודה',g1:'הגיע זמן טיפול',
+s2:'2 · קריאת שירות',c2:'קריאת שירות לפי מונה',c2s:'ישר לטלפון של הטכנאי',s3:'3 · בוצע',c3:'טופל ותועד',c3s:'נשמר בהיסטוריה של הציוד',
+cta:'השאירו פרטים<br><em>הקישור בפוסט</em>',fol:'עקבו לעוד טיפים למהנדסים'}};
+const L=new URLSearchParams(location.search).get('lang')||'en';document.documentElement.lang=L;document.documentElement.dir=L=='he'?'rtl':'ltr';
+document.querySelectorAll('[data-t]').forEach(e=>e.innerHTML=T[L][e.dataset.t]);
+</script></body></html>

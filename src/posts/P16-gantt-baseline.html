@@ -1,0 +1,42 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../base.css">
+<style>
+body{width:1080px;height:1080px;padding:72px;overflow:hidden}
+h1{font-size:84px;margin-top:52px}
+.sub{font-size:32px;color:var(--mute);margin-top:22px;line-height:1.35}
+.chart{margin-top:50px;background:var(--grey);border-radius:28px;padding:34px 36px 30px}
+.row{display:grid;grid-template-columns:230px 1fr;align-items:center;height:96px}
+.lbl{font-size:28px;font-weight:700}
+.track{position:relative;height:64px;
+ background:repeating-linear-gradient(to right,transparent 0 calc(12.5% - 2px),#DCE3E6 calc(12.5% - 2px) 12.5%)}
+html[dir=rtl] .track{background:repeating-linear-gradient(to left,transparent 0 calc(12.5% - 2px),#DCE3E6 calc(12.5% - 2px) 12.5%)}
+.base{position:absolute;top:6px;height:16px;border-radius:8px;border:3px dashed #8C9AA3;background:#fff}
+.act{position:absolute;top:30px;height:28px;border-radius:9px;background:var(--teal)}
+.act.late{background:var(--red)}
+.delay{position:absolute;top:30px;height:28px;border-radius:9px;background:repeating-linear-gradient(45deg,var(--red) 0 10px,#E2774A 10px 20px)}
+.tag{position:absolute;top:-2px;font-size:22px;font-weight:800;color:var(--red);white-space:nowrap}
+.leg{display:flex;gap:40px;margin-top:22px;font-size:25px;font-weight:500;color:var(--mute);padding-inline-start:230px}
+.leg i{display:inline-block;width:40px;height:14px;border-radius:7px;vertical-align:middle;margin-inline-end:10px}
+.leg .b{border:3px dashed #8C9AA3;background:#fff}.leg .a{background:var(--teal);height:18px}
+</style></head><body>
+<div class="top"><div class="logo">MAX<span>web</span></div><div class="pill">MAX PRO</div></div>
+<h1 data-t="h1"></h1>
+<div class="sub" data-t="sub"></div>
+<div class="chart" id="c"></div>
+<script>
+const T={en:{h1:'The schedule slipped?<br><em>See exactly where.</em>',sub:'Lock the baseline dates once. Every delay shows<br>against the original plan.',r:['Excavation','Foundations','Structure','Finishes'],late:'Delay',b:'Baseline',a:'Actual'},
+he:{h1:'הלו״ז זז?<br><em>רואים בדיוק איפה.</em>',sub:'נועלים את תאריכי הבסיס פעם אחת. כל איחור<br>מופיע מול התוכנית המקורית.',r:['חפירה','יסודות','שלד','גמר'],late:'איחור',b:'תוכנית בסיס',a:'בפועל'}};
+const L=new URLSearchParams(location.search).get('lang')||'en';document.documentElement.lang=L;document.documentElement.dir=L=='he'?'rtl':'ltr';
+document.querySelectorAll('[data-t]').forEach(e=>e.innerHTML=T[L][e.dataset.t]);
+const s=L=='he'?'right':'left';
+// [baseStart, baseLen, actStart, actLen, delayLen]
+const D=[[0,18,0,18,0],[16,22,16,22,0],[36,30,36,30,14],[64,26,78,0,0]];
+let h='';D.forEach((d,i)=>{h+=`<div class="row"><div class="lbl">${T[L].r[i]}</div><div class="track">
+<div class="base" style="${s}:${d[0]}%;width:${d[1]}%"></div>`;
+if(i<3)h+=`<div class="act" style="${s}:${d[2]}%;width:${d[3]}%"></div>`;
+if(d[4])h+=`<div class="delay" style="${s}:${d[2]+d[3]-1}%;width:${d[4]+1}%"></div><div class="tag" style="${s}:${d[2]+d[3]+d[4]+1.5}%;top:28px">◀ ${T[L].late}</div>`;
+if(i==3)h+=`<div class="act" style="${s}:${78}%;width:${22}%;opacity:.35"></div>`;
+h+='</div></div>'});
+h+=`<div class="leg"><span><i class="b"></i>${T[L].b}</span><span><i class="a"></i>${T[L].a}</span></div>`;c.innerHTML=h;
+if(L=='en')document.querySelectorAll('.tag').forEach(t=>t.textContent='◀ '+T[L].late);
+else document.querySelectorAll('.tag').forEach(t=>t.textContent='▶ '+T[L].late);
+</script></body></html>

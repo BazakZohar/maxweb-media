@@ -1,0 +1,29 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../base.css">
+<style>
+body{width:1080px;height:1080px;padding:72px;overflow:hidden}
+h1{font-size:92px;margin-top:56px}
+.sub{font-size:33px;color:var(--mute);margin-top:22px;line-height:1.35}
+.grid{display:grid;grid-template-columns:repeat(8,1fr);gap:16px;margin-top:52px}
+.t{height:92px;border-radius:16px;background:var(--grey);display:flex;align-items:center;justify-content:center}
+.t svg{width:40px;height:40px}
+.t.ok svg circle{stroke:#B9C6CC}.t.ok svg path{stroke:#B9C6CC}
+.t.bad{background:var(--redbg);box-shadow:0 0 0 4px var(--red) inset}
+.leg{display:flex;gap:44px;margin-top:40px;font-size:28px;font-weight:500;align-items:center}
+.leg i{display:inline-block;width:30px;height:30px;border-radius:8px;vertical-align:middle;margin-inline-end:12px}
+.leg .a{background:var(--grey)}.leg .b{background:var(--redbg);box-shadow:0 0 0 3px var(--red) inset}
+.leg b{color:var(--red)}
+</style></head><body>
+<div class="top"><div class="logo">MAX<span>web</span></div><div class="pill">MAX CMMS</div></div>
+<h1 data-t="h1"></h1>
+<div class="sub" data-t="sub"></div>
+<div class="grid" id="g"></div>
+<div class="leg"><span><i class="a"></i><span data-t="ok"></span></span><span><i class="b"></i><b data-t="bad"></b></span></div>
+<script>
+const T={en:{h1:'See only what’s<br><em>off track.</em>',sub:'A fault that misses its target date turns red.<br>Everything on time stays quiet.',ok:'On time',bad:'Past target date'},
+he:{h1:'רואים רק <em>מה שחורג.</em>',sub:'תקלה שעברה את תאריך היעד נצבעת באדום.<br>כל מה שבזמן – נשאר בשקט.',ok:'בזמן',bad:'חרגה מתאריך היעד'}};
+const L=new URLSearchParams(location.search).get('lang')||'en';document.documentElement.lang=L;document.documentElement.dir=L=='he'?'rtl':'ltr';
+document.querySelectorAll('[data-t]').forEach(e=>e.innerHTML=T[L][e.dataset.t]);
+const ok='<svg viewBox="0 0 40 40" fill="none" stroke-width="3.5"><circle cx="20" cy="20" r="16"/><path d="M13 20.5l5 5 9-10" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const bad='<svg viewBox="0 0 40 40" fill="none" stroke="#C2410C" stroke-width="3.5"><circle cx="20" cy="20" r="16"/><path d="M20 11v11M20 28v.5" stroke-linecap="round"/></svg>';
+const badIdx=[10,29];let h='';for(let i=0;i<32;i++)h+=badIdx.includes(i)?`<div class="t bad">${bad}</div>`:`<div class="t ok">${ok}</div>`;g.innerHTML=h;
+</script></body></html>
