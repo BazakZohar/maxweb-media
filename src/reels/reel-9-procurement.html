@@ -1,0 +1,46 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../base.css">
+<style>
+@keyframes up{from{opacity:0;transform:translateY(46px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes out{from{opacity:1}to{opacity:0}}
+@keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+@keyframes draw{from{stroke-dashoffset:var(--n,400)}to{stroke-dashoffset:0}}
+@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes wide{from{width:0}to{width:var(--w)}}
+@keyframes press{0%{transform:scale(1)}50%{transform:scale(.92)}100%{transform:scale(1)}}
+.end{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:34px}
+.end .logo{font-size:160px}.end .pill{font-size:46px;padding:18px 46px}
+.end .cta{font-size:76px;font-weight:800;line-height:1.2;margin-top:40px}.end .cta em{font-style:normal;color:#2CC5A7}
+.end .fol{font-size:44px;font-weight:500;opacity:.75}
+body{width:1080px;height:1920px;overflow:hidden;position:relative;background:var(--navy);color:#fff}
+.main{position:absolute;inset:0;padding:100px 80px;animation:out .5s 11.2s both}
+.logo span{color:#2CC5A7}.logo{font-size:48px}.pill{background:transparent;border:2px solid #4A5A69;font-size:32px}
+h1{font-size:104px;margin-top:64px}h1 em{color:#2CC5A7}
+.list{position:absolute;left:80px;right:80px;top:628px;height:1230px}
+.spine{position:absolute;inset-inline-start:57px;top:60px;width:8px;border-radius:4px;height:1000px;background:#35485A}
+.spine i{position:absolute;inset:0;background:var(--teal);border-radius:4px;transform-origin:top}
+.s{position:absolute;inset-inline:0;display:flex;gap:38px;align-items:center;height:210px}
+.d{flex:none;width:122px;height:122px;border-radius:50%;background:var(--teal);display:flex;align-items:center;justify-content:center;font-size:56px;font-weight:900;border:8px solid var(--navy)}
+.c{flex:1;background:#fff;color:var(--navy);border-radius:30px;height:200px;padding:0 38px;display:flex;align-items:center;justify-content:space-between}
+.c b{font-size:50px;font-weight:800;line-height:1.12;display:block}.c small{font-size:33px;color:var(--mute);font-weight:500;display:block;margin-top:8px}
+.x{flex:none;width:190px;height:130px;display:flex;align-items:center;justify-content:center}
+.q{display:flex;flex-direction:column;gap:14px;width:180px}.q i{height:26px;border-radius:8px;background:#CBD5DA}
+</style></head><body>
+<div class="main"><div class="top"><div class="logo">MAX<span>web</span></div><div class="pill">MAX PRO</div></div>
+<h1 data-t="h1"></h1><div class="list" id="l"></div></div>
+<div class="end" style="animation:fade .6s 11.6s both"><div class="logo">MAX<span>web</span></div><div class="pill">MAX PRO</div><div class="cta" data-t="cta"></div><div class="fol" data-t="fol"></div></div>
+<script>
+const T={en:{h1:'From request<br>to delivery.<br><em>One chain.</em>',s:[['Purchase request','From the site or the office'],['Quote request','Sent to suppliers'],['Compare quotes','Side by side'],['Order','Approved and signed'],['Delivery','Logged in the project']],cta:'Leave your details<br><em>link in the post</em>',fol:'Follow for more tips for engineers'},
+he:{h1:'מהבקשה<br>ועד האספקה.<br><em>שרשרת אחת.</em>',s:[['בקשה לרכש','מהשטח או מהמשרד'],['בקשה להצעת מחיר','נשלחת לספקים'],['השוואת הצעות','זו מול זו'],['הזמנה','מאושרת וחתומה'],['אספקה','נרשמת בפרויקט']],cta:'השאירו פרטים<br><em>הקישור בפוסט</em>',fol:'עקבו לעוד טיפים למהנדסים'}};
+const L=new URLSearchParams(location.search).get("lang")||"en";const rtl=L=="he";document.documentElement.lang=L;document.documentElement.dir=rtl?"rtl":"ltr";const t=T[L];document.querySelectorAll("[data-t]").forEach(e=>e.innerHTML=t[e.dataset.t]);
+const at=[.5,2.2,3.9,6.1,8.2],fl=rtl?'transform:scaleX(-1)':'';
+const S=(p,w=130,h=110)=>'<svg width="'+w+'" height="'+h+'" viewBox="0 0 130 110" fill="none" stroke="#18A086" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" style="'+fl+'">'+p+'</svg>';
+const D=(d,a,n=400,e='')=>'<path d="'+d+'" style="--n:'+n+';stroke-dasharray:'+n+';animation:draw .9s '+a+'s both" '+e+'/>';
+const X=[a=>S(D('M30 8h70v94H30zM46 36h38M46 56h38M46 76h22',a+.5)),
+a=>S(D('M8 55h36M44 55L92 16M44 55h48M44 55L92 94',a+.5)+[16,55,94].map((y,i)=>'<circle cx="106" cy="'+y+'" r="11" fill="#18A086" stroke="none" style="animation:fade .3s '+(a+1+i*.15)+'s both"/>').join('')),
+a=>'<div class="q">'+[['92%','#CBD5DA'],['58%','var(--teal)'],['78%','#CBD5DA']].map(([w,c],i)=>'<i style="--w:'+w+';animation:wide .6s '+(a+.5+i*.2)+'s both;background:'+c+'"></i>').join('')+'</div>',
+a=>'<svg width="180" height="110" viewBox="0 0 180 110" fill="none" stroke="#1E2B38" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 78C34 12 58 6 54 42S40 92 70 60s30-22 34 0 24 12 58-18" style="--n:420;stroke-dasharray:420;animation:draw 1.1s '+(a+.5)+'s both"/><path d="M8 102h164" stroke="#18A086"/></svg>',
+a=>S(D('M6 24h70v56H6zM76 42h26l20 20v18H76',a+.4)+'<circle cx="32" cy="86" r="12" fill="#fff" style="animation:fade .3s '+(a+.9)+'s both"/><circle cx="98" cy="86" r="12" fill="#fff" style="animation:fade .3s '+(a+.9)+'s both"/>')];
+const ck='<svg width="64" height="64" viewBox="0 0 38 38" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 20l8 8 15-17" style="--n:60;stroke-dasharray:60;animation:draw .5s 9.5s both"/></svg>';
+l.innerHTML='<div class="spine">'+[0,1,2,3].map(i=>'<i style="top:'+i*25+'%;bottom:'+(75-i*25)+'%;animation:grow .6s '+(at[i+1]-.45)+'s both"></i>').join('')+'</div>'+t.s.map(([a,b],i)=>'<div class="s" style="top:'+i*250+'px"><div class="d" style="animation:pop .5s '+at[i]+'s both">'+(i==4?ck:i+1)+'</div><div class="c" style="animation:up .6s '+(at[i]+.1)+'s both"><div><b>'+a+'</b><small>'+b+'</small></div><div class="x">'+X[i](at[i])+'</div></div></div>').join('');
+</script></body></html>

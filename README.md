@@ -9,3 +9,5 @@ Rotate styles between consecutive reels. Use v3 files when scheduling (v2 = olde
 ## Sources
 HTML sources of visuals live in `src/posts/` and `src/reels/` (shared `src/base.css`, Heebo fonts in `src/fonts/`).
 Open with `?lang=he` or `?lang=en`. Images: 1080x1080 screenshot. Reels: frame-by-frame capture of the CSS animations at 30fps, piped to ffmpeg.
+
+Render with `src/render.js`: `node src/render.js image P18-budget` (writes both languages to `posts/`), `node src/render.js reel reel-9-procurement 14 <outdir>` (silent MP4s, then add music).

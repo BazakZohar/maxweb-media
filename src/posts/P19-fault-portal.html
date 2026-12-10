@@ -1,0 +1,34 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../base.css">
+<style>
+body{width:1080px;height:1080px;padding:72px;overflow:hidden}
+h1{font-size:84px;margin-top:44px}
+.sub{font-size:32px;color:var(--mute);margin-top:18px;line-height:1.35}
+.f{display:flex;gap:56px;margin-top:46px;align-items:stretch;height:520px}
+.ph{width:330px;border:11px solid var(--navy);border-radius:46px;padding:30px 24px;display:flex;flex-direction:column;gap:16px}
+.yl{border:3px dashed var(--teal);border-radius:14px;color:var(--teal);font-weight:800;font-size:25px;text-align:center;padding:13px}
+.in{background:var(--grey);border-radius:14px;padding:15px 18px;font-size:23px;font-weight:500}
+.pic{flex:1;background:var(--grey);border-radius:14px;display:flex;align-items:center;justify-content:center}
+.btn{background:var(--teal);color:#fff;border-radius:14px;text-align:center;padding:15px;font-weight:800;font-size:26px}
+.tl{flex:1;position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:6px 0}
+.tl:before{content:"";position:absolute;inset-inline-start:32px;top:50px;bottom:50px;width:6px;background:linear-gradient(var(--teal) 66%,#D5DDE2 66%)}
+.s{display:flex;align-items:center;gap:26px;position:relative}
+.c{flex:none;width:70px;height:70px;border-radius:50%;background:var(--teal);display:flex;align-items:center;justify-content:center}
+.s b{font-size:34px;font-weight:800;display:block;line-height:1.2}.s small{font-size:25px;color:var(--mute);font-weight:500}
+.now .c{background:#fff;border:7px solid var(--teal)}.now .c:after{content:"";width:26px;height:26px;border-radius:50%;background:var(--teal)}
+.nx .c{background:#fff;border:6px solid #D5DDE2}.nx b{color:var(--mute)}
+</style></head><body>
+<div class="top"><div class="logo">MAX<span>web</span></div><div class="pill">MAX CMMS</div></div>
+<h1 data-t="h1"></h1><div class="sub" data-t="sub"></div>
+<div class="f"><div class="ph"><div class="yl" data-t="yl"></div><div class="in" data-t="i1"></div><div class="in" data-t="i2"></div>
+<div class="pic"><svg width="84" height="70" viewBox="0 0 84 70" fill="none" stroke="#5B6876" stroke-width="5" stroke-linejoin="round"><path d="M5 18h18l7-12h24l7 12h18v46H5z"/><circle cx="42" cy="40" r="14"/></svg></div>
+<div class="btn" data-t="btn"></div></div>
+<div class="tl" id="tl"></div></div>
+<script>
+const T={en:{h1:'Reported a fault?<br><em>See where it stands.</em>',sub:'Your own branded web portal. No limit on reporters.',yl:'Your logo',i1:'What happened?',i2:'Where?',btn:'Report',
+a:'Received',as:'The report is in the system',b:'With the technician',bs:'Routed automatically',c:'In progress',cs:'The reporter sees the status',d:'Done',ds:'Fault closed'},
+he:{h1:'דיווחתם על תקלה?<br><em>רואים מה קורה איתה.</em>',sub:'פורטל תקלות עם המיתוג שלכם, בלי הגבלה על מספר המדווחים.',yl:'הלוגו שלכם',i1:'מה קרה?',i2:'איפה?',btn:'שליחת דיווח',
+a:'התקבלה',as:'הדיווח נכנס למערכת',b:'אצל הטכנאי',bs:'מנותבת אוטומטית',c:'בטיפול',cs:'המדווח רואה את הסטטוס',d:'טופלה',ds:'התקלה נסגרה'}};
+const L=new URLSearchParams(location.search).get("lang")||"en";const rtl=L=="he";document.documentElement.lang=L;document.documentElement.dir=rtl?"rtl":"ltr";const t=T[L];document.querySelectorAll("[data-t]").forEach(e=>e.innerHTML=t[e.dataset.t]);
+const ck='<svg width="38" height="38" viewBox="0 0 38 38" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 20l8 8 15-17"/></svg>';
+tl.innerHTML=[['a',''],['b',''],['c','now'],['d','nx']].map(([k,c])=>'<div class="s '+c+'"><div class="c">'+(c?'':ck)+'</div><div><b>'+t[k]+'</b><small>'+t[k+'s']+'</small></div></div>').join('');
+</script></body></html>

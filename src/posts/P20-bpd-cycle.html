@@ -1,0 +1,27 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../base.css">
+<style>
+body{width:1080px;height:1080px;padding:72px;overflow:hidden}
+h1{font-size:80px;margin-top:40px}
+.w{position:absolute;left:72px;top:388px;width:936px;height:650px}
+.n{position:absolute;width:390px;height:150px;border-radius:24px;background:var(--grey);padding:0 24px;display:flex;align-items:center;gap:20px}
+.n b{font-size:31px;font-weight:800;line-height:1.15;display:block}.n small{display:block;font-size:24px;color:var(--mute);font-weight:500;margin-top:6px;line-height:1.2}
+.k{flex:none;width:54px;height:54px;border-radius:50%;background:var(--navy);color:#fff;font-weight:800;font-size:28px;display:flex;align-items:center;justify-content:center}
+.hl{background:#FDEBDD;box-shadow:0 0 0 4px #E0762B inset}.hl .k{background:#D9661A}
+.mid{position:absolute;left:268px;top:225px;width:400px;height:200px;border-radius:28px;background:var(--teal);color:#fff;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.mid b{font-size:40px;font-weight:900}.mid span{font-size:29px;font-weight:500;line-height:1.25}
+svg{position:absolute;left:0;top:0;width:936px;height:650px;overflow:visible}
+</style></head><body>
+<div class="top"><div class="logo">MAX<span>web</span></div><div class="pill">MAX BPD</div></div>
+<h1 data-t="h1"></h1><div class="w" id="w"></div>
+<script>
+const T={en:{h1:'Backflow preventers:<br><em>always know what’s next.</em>',a:'Consumer',as:'Needs a backflow preventer',b:'Work order',bs:'Installation or test',c:'Billing',cs:'Letter in a click',d:'Renewal due',ds:'Flagged in advance',m:'Next action + date',ms:'for every consumer'},
+he:{h1:'מז״חים:<br><em>תמיד יודעים מה הלאה.</em>',a:'צרכן',as:'נדרש למז״ח',b:'פקודת עבודה',bs:'התקנה או בדיקה',c:'חיוב',cs:'מכתב בקליק',d:'חידוש תקינות מתקרב',ds:'המערכת מסמנת מראש',m:'הפעולה הבאה',ms:'והתאריך שלה – לכל צרכן'}};
+const L=new URLSearchParams(location.search).get("lang")||"en";const rtl=L=="he";document.documentElement.lang=L;document.documentElement.dir=rtl?"rtl":"ltr";const t=T[L];document.querySelectorAll("[data-t]").forEach(e=>e.innerHTML=t[e.dataset.t]);
+const W=936,mx=x=>rtl?W-x:x;
+const P={a:[0,0,1],b:[546,0,2],c:[546,500,3],d:[0,500,4]};
+let h='';for(const k in P){const [x,y,n]=P[k];h+='<div class="n '+(k=='d'?'hl':'')+'" style="left:'+(rtl?W-x-390:x)+'px;top:'+y+'px"><div class="k">'+n+'</div><div><b>'+t[k]+'</b><small>'+t[k+'s']+'</small></div></div>'}
+const A=(d)=>'<path d="'+d+'" stroke="#1E2B38" stroke-width="6" fill="none" stroke-linecap="round" marker-end="url(#m)"/>';
+h+='<div class="mid"><b>'+t.m+'</b><span>'+t.ms+'</span></div><svg><defs><marker id="m" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4.4" markerHeight="4.4" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1E2B38"/></marker></defs>'
++A('M'+mx(408)+' 75 H'+mx(526))+A('M'+mx(800)+' 168 V480')+A('M'+mx(528)+' 575 H'+mx(410))+A('M'+mx(136)+' 482 V170')+'</svg>';
+w.innerHTML=h;
+</script></body></html>

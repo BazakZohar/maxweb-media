@@ -1,0 +1,52 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../base.css">
+<style>
+@keyframes up{from{opacity:0;transform:translateY(46px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes out{from{opacity:1}to{opacity:0}}
+@keyframes pop{0%{transform:scale(0)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+@keyframes draw{from{stroke-dashoffset:var(--n,400)}to{stroke-dashoffset:0}}
+@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes wide{from{width:0}to{width:var(--w)}}
+@keyframes press{0%{transform:scale(1)}50%{transform:scale(.92)}100%{transform:scale(1)}}
+.end{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:34px}
+.end .logo{font-size:160px}.end .pill{font-size:46px;padding:18px 46px}
+.end .cta{font-size:76px;font-weight:800;line-height:1.2;margin-top:40px}.end .cta em{font-style:normal;color:#2CC5A7}
+.end .fol{font-size:44px;font-weight:500;opacity:.75}
+body{width:1080px;height:1920px;overflow:hidden;position:relative;background:#EEF4F4}
+.main{position:absolute;inset:0;padding:100px 80px;animation:out .5s 10.4s both}
+.logo{font-size:48px}.pill{background:#fff;font-size:32px}
+h1{font-size:98px;margin-top:70px}
+.ph{position:absolute;inset-inline-start:80px;top:520px;width:440px;height:790px;background:#fff;border:14px solid var(--navy);border-radius:62px;padding:44px 32px;display:flex;flex-direction:column;gap:22px;box-shadow:0 30px 60px rgba(30,43,56,.18)}
+.yl{border:4px dashed var(--teal);border-radius:18px;color:var(--teal);font-weight:800;font-size:36px;text-align:center;padding:20px}
+.in{background:var(--grey);border-radius:18px;padding:18px 22px;font-size:25px;font-weight:500;color:var(--mute);height:116px}
+.in b{display:block;font-size:34px;color:var(--navy);font-weight:800;margin-top:2px}
+.pic{flex:1;background:var(--tealbg);border-radius:18px;display:flex;align-items:center;justify-content:center}
+.btn{background:var(--teal);color:#fff;border-radius:18px;text-align:center;padding:22px;font-weight:800;font-size:36px}
+.note{position:absolute;inset-inline-end:80px;top:520px;height:790px;width:420px;display:flex;flex-direction:column;justify-content:space-evenly}
+.note div{font-size:44px;font-weight:800;line-height:1.2}.note small{display:block;font-size:33px;font-weight:500;color:var(--mute);margin-top:10px;line-height:1.3}
+.tr{position:absolute;left:80px;right:80px;top:1390px;background:#fff;border-radius:40px;padding:44px 30px 40px;height:400px}
+.tr h2{font-size:42px;font-weight:800;margin:0 18px 48px}
+.ln{position:absolute;left:150px;right:150px;top:203px;height:10px;background:#DCE3E6;border-radius:5px}
+.ln i{position:absolute;inset-block:0;inset-inline-start:0;background:var(--teal);border-radius:5px}
+.st{display:flex;justify-content:space-between;position:relative}
+.st>div{width:230px;text-align:center;font-size:34px;font-weight:800;line-height:1.15}
+.k{width:106px;height:106px;margin:0 auto 22px;border-radius:50%;background:#DCE3E6;position:relative}
+.k i{position:absolute;inset:0;border-radius:50%;background:var(--teal);display:flex;align-items:center;justify-content:center}
+.end{background:var(--navy);color:#fff}.end .logo span{color:#2CC5A7}.end .pill{color:var(--navy)}
+</style></head><body>
+<div class="main"><div class="top"><div class="logo">MAX<span>web</span></div><div class="pill">MAX CMMS</div></div>
+<h1 data-t="h1"></h1>
+<div class="ph" style="animation:up .6s .3s both"><div class="yl" data-t="yl"></div>
+<div class="in"><span data-t="i1"></span><b data-t="v1" style="animation:fade .4s 1.5s both"></b></div>
+<div class="in"><span data-t="i2"></span><b data-t="v2" style="animation:fade .4s 2.2s both"></b></div>
+<div class="pic"><svg width="130" height="108" viewBox="0 0 84 70" fill="none" stroke="#18A086" stroke-width="5" stroke-linejoin="round" style="animation:pop .5s 2.9s both"><path d="M5 18h18l7-12h24l7 12h18v46H5z"/><circle cx="42" cy="40" r="14"/></svg></div>
+<div class="btn" data-t="btn" style="animation:press .4s 3.8s both"></div></div>
+<div class="note"><div style="animation:up .6s .9s both"><span data-t="n1"></span><small data-t="n1s"></small></div><div style="animation:up .6s 2.2s both"><span data-t="n2"></span><small data-t="n2s"></small></div><div style="animation:up .6s 3.4s both"><span data-t="n3"></span><small data-t="n3s"></small></div></div>
+<div class="tr" style="animation:up .6s 4.4s both"><h2 data-t="tr"></h2><div class="ln"><i style="--w:33.3%;animation:wide .6s 5.9s both"></i><i style="inset-inline-start:33.3%;--w:33.3%;animation:wide .6s 7.1s both"></i><i style="inset-inline-start:66.6%;--w:33.4%;animation:wide .6s 8.3s both"></i></div><div class="st" id="st"></div></div></div>
+<div class="end" style="animation:fade .6s 10.6s both"><div class="logo">MAX<span>web</span></div><div class="pill">MAX CMMS</div><div class="cta" data-t="cta"></div><div class="fol" data-t="fol"></div></div>
+<script>
+const T={en:{h1:'Reported a fault?<br><em>See where it stands.</em>',yl:'Your logo',i1:'What happened?',v1:'Water leak',i2:'Where?',v2:'Floor 2, lobby',btn:'Report',n1:'Your branding',n1s:'A web portal, built for mobile',n2:'No limit',n2s:'on the number of people reporting',n3:'Straight into the system',n3s:'No phone calls, no notes',tr:'The reporter sees the progress:',s:['Received','Technician','In progress','Done'],cta:'Leave your details<br><em>link in the post</em>',fol:'Follow for more tips for engineers'},
+he:{h1:'דיווחתם על תקלה?<br><em>רואים מה קורה איתה.</em>',yl:'הלוגו שלכם',i1:'מה קרה?',v1:'נזילת מים',i2:'איפה?',v2:'קומה 2, לובי',btn:'שליחת דיווח',n1:'עם המיתוג שלכם',n1s:'פורטל web שמותאם לנייד',n2:'ללא הגבלה',n2s:'על מספר המדווחים',n3:'ישר למערכת',n3s:'בלי טלפונים ובלי פתקים',tr:'המדווח רואה את ההתקדמות:',s:['התקבלה','אצל הטכנאי','בטיפול','טופלה'],cta:'השאירו פרטים<br><em>הקישור בפוסט</em>',fol:'עקבו לעוד טיפים למהנדסים'}};
+const L=new URLSearchParams(location.search).get("lang")||"en";const rtl=L=="he";document.documentElement.lang=L;document.documentElement.dir=rtl?"rtl":"ltr";const t=T[L];document.querySelectorAll("[data-t]").forEach(e=>e.innerHTML=t[e.dataset.t]);
+st.innerHTML=t.s.map((x,i)=>{const a=[5.2,6.4,7.6,8.8][i];return '<div><div class="k"><i style="animation:pop .5s '+a+'s both"><svg width="58" height="58" viewBox="0 0 38 38" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 20l8 8 15-17" style="--n:60;stroke-dasharray:60;animation:draw .4s '+(a+.3)+'s both"/></svg></i></div>'+x+'</div>'}).join('');
+</script></body></html>

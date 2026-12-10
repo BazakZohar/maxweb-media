@@ -1,0 +1,33 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../base.css">
+<style>
+body{width:1080px;height:1080px;padding:72px;overflow:hidden;background:var(--teal);color:#fff}
+.logo span{color:#fff}.pill{background:#fff;color:var(--navy)}
+h1{font-size:104px;margin-top:44px}h1 em{color:var(--navy)}
+.f{display:flex;align-items:center;gap:30px;margin-top:50px;height:580px}
+.v{width:330px;display:flex;flex-direction:column;align-items:center;gap:30px}
+.mic{width:210px;height:210px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 22px rgba(255,255,255,.25),0 0 0 44px rgba(255,255,255,.12)}
+.wv{display:flex;align-items:center;gap:9px;height:90px;margin-top:26px}.wv i{width:10px;border-radius:6px;background:#fff}
+.v p{font-size:31px;font-weight:700;text-align:center;line-height:1.25}
+.card{flex:1;background:#fff;color:var(--navy);border-radius:34px;padding:34px 36px;display:flex;flex-direction:column;gap:20px;height:100%}
+.hd{display:flex;justify-content:space-between;font-size:34px;font-weight:800}.hd span{font-size:24px;color:var(--mute);font-weight:500;align-self:center}
+.tx{background:var(--tealbg);border-radius:18px;padding:22px 24px;font-size:29px;font-weight:500;line-height:1.35}
+.tx u{display:inline-block;width:4px;height:30px;background:var(--teal);vertical-align:-5px;margin-inline-start:4px}
+.ro{display:flex;align-items:center;gap:20px;background:var(--grey);border-radius:18px;padding:0 22px;flex:1;font-size:29px;font-weight:700}
+.ro svg{flex:none}
+</style></head><body>
+<div class="top"><div class="logo">MAX<span style="font-weight:500">web</span></div><div class="pill" data-t="p"></div></div>
+<h1 data-t="h1"></h1>
+<div class="f"><div class="v"><div class="mic"><svg width="96" height="120" viewBox="0 0 96 120" fill="none" stroke="#18A086" stroke-width="10" stroke-linecap="round"><rect x="30" y="6" width="36" height="62" rx="18" fill="#18A086"/><path d="M10 52a38 38 0 0 0 76 0M48 92v20M28 112h40"/></svg></div><div class="wv" id="wv"></div><p data-t="v"></p></div>
+<svg id="arr" width="60" height="60" viewBox="0 0 60 60" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 30h46M34 10l20 20-20 20"/></svg>
+<div class="card"><div class="hd"><b data-t="c"></b><span data-t="cd"></span></div>
+<div class="tx"><span data-t="tx"></span><u></u></div>
+<div class="ro"><svg width="54" height="46" viewBox="0 0 84 70" fill="none" stroke="#18A086" stroke-width="7" stroke-linejoin="round"><path d="M5 18h18l7-12h24l7 12h18v46H5z"/><circle cx="42" cy="40" r="13"/></svg><span data-t="r1"></span></div>
+<div class="ro"><svg width="54" height="54" viewBox="0 0 54 54" fill="none" stroke="#18A086" stroke-width="5"><path d="M27 50S9 33 9 21a18 18 0 0 1 36 0c0 12-18 29-18 29z"/><circle cx="27" cy="21" r="6"/></svg><span data-t="r2"></span></div>
+<div class="ro"><svg width="54" height="44" viewBox="0 0 54 44" fill="none" stroke="#18A086" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 32C10 8 18 4 17 18S12 36 22 24s10-8 11 0 8 4 18-6M3 42h48"/></svg><span data-t="r3"></span></div>
+</div></div>
+<script>
+const T={en:{p:'Work logs',h1:'Work log?<br><em>Just say it.</em>',v:'You talk.<br>The text types itself.',c:'Daily log',cd:'Today',tx:'Concrete pour finished on the north wing',r1:'Photos from the site',r2:'GPS location',r3:'Sign on screen'},
+he:{p:'יומני עבודה',h1:'יומן עבודה?<br><em>פשוט מכתיבים.</em>',v:'אתם מדברים.<br>הטקסט נכתב לבד.',c:'יומן יומי',cd:'היום',tx:'הסתיימה יציקה באגף הצפוני',r1:'תמונות מהשטח',r2:'מיקום GPS',r3:'חתימה על המסך'}};
+const L=new URLSearchParams(location.search).get("lang")||"en";const rtl=L=="he";document.documentElement.lang=L;document.documentElement.dir=rtl?"rtl":"ltr";const t=T[L];document.querySelectorAll("[data-t]").forEach(e=>e.innerHTML=t[e.dataset.t]);
+wv.innerHTML=[26,52,84,44,70,90,50,76,36,60,28].map(h=>'<i style="height:'+h+'px"></i>').join('');if(rtl)arr.style.transform='scaleX(-1)';
+</script></body></html>

@@ -1,0 +1,29 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../base.css">
+<style>
+body{width:1080px;height:1080px;padding:72px;overflow:hidden;background:var(--navy);color:#fff}
+.pill{background:transparent;border:2px solid #4A5A69}
+h1{font-size:78px;margin-top:50px}h1 em{color:#2CC5A7}
+.sub{font-size:33px;color:#B9C5CE;margin-top:22px;line-height:1.35}
+.ch{margin-top:46px;background:#283846;border-radius:28px;padding:36px 40px 30px}
+.r{display:flex;align-items:center;gap:28px;height:84px}
+.r>b{width:190px;font-size:31px;font-weight:700}
+.bar{flex:1;height:44px;border-radius:12px;border:3px dashed #6F8190;position:relative}
+.bar i{position:absolute;inset-block:-3px;inset-inline-start:-3px;border-radius:12px;background:var(--teal)}
+.w i{background:#F08A3C}
+.lg{display:flex;gap:44px;margin-top:20px;font-size:27px;color:#D5DDE2;font-weight:500}
+.lg span{display:flex;align-items:center;gap:12px}.lg i{width:36px;height:22px;border-radius:6px}
+</style></head><body>
+<div class="top"><div class="logo">MAX<span style="color:#2CC5A7">web</span></div><div class="pill">MAX PRO</div></div>
+<h1 data-t="h1"></h1><div class="sub" data-t="sub"></div>
+<div class="ch">
+<div class="r"><b data-t="a"></b><div class="bar"><i style="width:72%"></i></div></div>
+<div class="r"><b data-t="b"></b><div class="bar"><i style="width:48%"></i></div></div>
+<div class="r w"><b data-t="c"></b><div class="bar"><i style="width:95%"></i></div></div>
+<div class="r"><b data-t="d"></b><div class="bar"><i style="width:26%"></i></div></div>
+<div class="lg"><span><i style="background:var(--teal)"></i><u style="text-decoration:none" data-t="l1"></u></span><span><i style="background:#F08A3C"></i><u style="text-decoration:none" data-t="l3"></u></span><span><i style="border:3px dashed #6F8190"></i><u style="text-decoration:none" data-t="l2"></u></span></div>
+</div>
+<script>
+const T={en:{h1:'End of the year.<br><em>How much budget is left?</em>',sub:'See how much is committed and how much is left –<br>at any moment, for every budget line.',a:'Structure',b:'Electrical',c:'Plumbing',d:'Finishes',l1:'Committed',l3:'Almost used up',l2:'Left'},
+he:{h1:'סוף שנה.<br><em>כמה נשאר בתקציב?</em>',sub:'רואים כמה הותחייב וכמה נשאר –<br>בכל רגע, לכל סעיף בתקציב.',a:'שלד',b:'חשמל',c:'אינסטלציה',d:'גמר',l1:'הותחייב',l3:'כמעט נגמר',l2:'נשאר'}};
+const L=new URLSearchParams(location.search).get("lang")||"en";const rtl=L=="he";document.documentElement.lang=L;document.documentElement.dir=rtl?"rtl":"ltr";const t=T[L];document.querySelectorAll("[data-t]").forEach(e=>e.innerHTML=t[e.dataset.t]);
+</script></body></html>
