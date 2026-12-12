@@ -1,5 +1,6 @@
 <!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../base.css">
 <style>
+@keyframes lit{from{opacity:.25;filter:grayscale(1)}to{opacity:1;filter:none}}
 @keyframes up{from{opacity:0;transform:translateY(46px)}to{opacity:1;transform:none}}
 @keyframes fade{from{opacity:0}to{opacity:1}}
 @keyframes out{from{opacity:1}to{opacity:0}}
@@ -36,13 +37,13 @@ h1{font-size:98px;margin-top:70px}
 </style></head><body>
 <div class="main"><div class="top"><div class="logo">MAX<span>web</span></div><div class="pill">MAX CMMS</div></div>
 <h1 data-t="h1"></h1>
-<div class="ph" style="animation:up .6s .3s both"><div class="yl" data-t="yl"></div>
+<div class="ph"><div class="yl" data-t="yl"></div>
 <div class="in"><span data-t="i1"></span><b data-t="v1" style="animation:fade .4s 1.5s both"></b></div>
 <div class="in"><span data-t="i2"></span><b data-t="v2" style="animation:fade .4s 2.2s both"></b></div>
 <div class="pic"><svg width="130" height="108" viewBox="0 0 84 70" fill="none" stroke="#18A086" stroke-width="5" stroke-linejoin="round" style="animation:pop .5s 2.9s both"><path d="M5 18h18l7-12h24l7 12h18v46H5z"/><circle cx="42" cy="40" r="14"/></svg></div>
 <div class="btn" data-t="btn" style="animation:press .4s 3.8s both"></div></div>
-<div class="note"><div style="animation:up .6s .9s both"><span data-t="n1"></span><small data-t="n1s"></small></div><div style="animation:up .6s 2.2s both"><span data-t="n2"></span><small data-t="n2s"></small></div><div style="animation:up .6s 3.4s both"><span data-t="n3"></span><small data-t="n3s"></small></div></div>
-<div class="tr" style="animation:up .6s 4.4s both"><h2 data-t="tr"></h2><div class="ln"><i style="--w:33.3%;animation:wide .6s 5.9s both"></i><i style="inset-inline-start:33.3%;--w:33.3%;animation:wide .6s 7.1s both"></i><i style="inset-inline-start:66.6%;--w:33.4%;animation:wide .6s 8.3s both"></i></div><div class="st" id="st"></div></div></div>
+<div class="note"><div style="animation:lit .7s .9s both"><span data-t="n1"></span><small data-t="n1s"></small></div><div style="animation:lit .7s 2.2s both"><span data-t="n2"></span><small data-t="n2s"></small></div><div style="animation:lit .7s 3.4s both"><span data-t="n3"></span><small data-t="n3s"></small></div></div>
+<div class="tr" style="animation:lit .7s 4.4s both"><h2 data-t="tr"></h2><div class="ln"><i style="--w:33.3%;animation:wide .6s 5.9s both"></i><i style="inset-inline-start:33.3%;--w:33.3%;animation:wide .6s 7.1s both"></i><i style="inset-inline-start:66.6%;--w:33.4%;animation:wide .6s 8.3s both"></i></div><div class="st" id="st"></div></div></div>
 <div class="end" style="animation:fade .6s 10.6s both"><div class="logo">MAX<span>web</span></div><div class="pill">MAX CMMS</div><div class="cta" data-t="cta"></div><div class="fol" data-t="fol"></div></div>
 <script>
 const T={en:{h1:'Reported a fault?<br><em>See where it stands.</em>',yl:'Your logo',i1:'What happened?',v1:'Water leak',i2:'Where?',v2:'Floor 2, lobby',btn:'Report',n1:'Your branding',n1s:'A web portal, built for mobile',n2:'No limit',n2s:'on the number of people reporting',n3:'Straight into the system',n3s:'No phone calls, no notes',tr:'The reporter sees the progress:',s:['Received','Technician','In progress','Done'],cta:'Leave your details<br><em>link in the post</em>',fol:'Follow for more tips for engineers'},
